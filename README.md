@@ -1,2 +1,62 @@
-# CampusStore
-Campus essentials browsing app (Expo + React Native + TypeScript). Built in milestones, tagged `assignment-1` to `assignment-10`.
+# CampusStore (campusstore-mobile)
+
+A campus-essentials browsing app built with Expo, React Native, TypeScript and Expo Router. It is a browsing UI only: no checkout, no cart. Built in milestones, tagged `assignment-1` to `assignment-10`.
+
+## Status of verification (honest notes)
+- TypeScript check (`npm run typecheck`) passes at each milestone.
+- The app was **not** run on a phone or emulator by the author of this repo's commits, so there are no screenshots or demo video yet. Add your own after running `npx expo start`.
+
+## Run
+```bash
+npm install
+npx expo start
+```
+
+## Navigation flow (A3-A5)
+```
+Root Stack
+ ├─ (tabs)  Home | Explore
+ │    Home: search + category grid ──tap──▶ category/[id]
+ └─ category/[id]  (FlatList of products, or "Category not found")
+```
+
+## Folder tree
+```
+src/
+  app/
+    _layout.tsx            root Stack
+    (tabs)/_layout.tsx     tab navigator
+    (tabs)/index.tsx       Home
+    (tabs)/explore.tsx     Explore
+    category/[id].tsx      dynamic category screen
+  components/
+    CategoryCard.tsx
+    ProductCard.tsx
+  data/
+    categories.ts
+    products.ts
+```
+
+## TypeScript models
+```ts
+type Category = { id: string; name: string; image: string };
+type Product  = { id: string; categoryId: string; name: string; price: number; quantity: string; image: string };
+```
+
+## Test scenarios (to run on a device)
+| Scenario | Expected |
+|---|---|
+| Type in search box | "Searching for: ..." preview, Clear button shows only when text exists |
+| Tap each of 5 categories | Correct title and only its 3 products |
+| Open `/category/999` | "Category not found" (error-style view) |
+| Temporarily set the product filter to `[]` | "No products ... yet" empty message (different from not-found) |
+| Tap ADD | Alert with that product's name, "Cart is coming soon." |
+| Back / tabs | Back returns to Home, tabs work |
+
+## Explain-it notes (for the viva)
+- **Controlled input:** the TextInput's `value` comes from `useState`, and `onChangeText` updates it, so React owns the text.
+- **Typed callback:** `onAdd: (product: Product) => void` means the card tells its parent which product was pressed.
+- **[id] route:** one file serves every category. `useLocalSearchParams` reads the id, `find` gets the category.
+- **find vs filter:** one category by id (`find`), many products by categoryId (`filter`).
+- **FlatList props:** `data` is the array, `renderItem` draws one item, `keyExtractor` gives a stable key, `numColumns={2}` makes the grid.
+- **Why ADD is only an alert:** carts and state management are not in this course scope yet.
