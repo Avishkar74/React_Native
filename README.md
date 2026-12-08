@@ -60,3 +60,9 @@ type Product  = { id: string; categoryId: string; name: string; price: number; q
 - **find vs filter:** one category by id (`find`), many products by categoryId (`filter`).
 - **FlatList props:** `data` is the array, `renderItem` draws one item, `keyExtractor` gives a stable key, `numColumns={2}` makes the grid.
 - **Why ADD is only an alert:** carts and state management are not in this course scope yet.
+
+## Week 3: live catalogue with Supabase (A6-A10)
+Database scripts live in `database/`. Run them in your OWN Supabase dev project, in this order: `schema.sql`, `seed.sql`, `permissions.sql` (`queries.sql` is the SQL exercise file).
+
+### Schema and relationship (A6)
+One category has many products. `products.category_id` references `category.id` with `ON DELETE RESTRICT`, so a category that still has products cannot be deleted. Price is `numeric` with a `>= 0` check. Quantity is text because it is a label like "Pack of 5". RLS is on for both tables and there are no write policies.
