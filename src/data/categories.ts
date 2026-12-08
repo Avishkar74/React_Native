@@ -1,10 +1,7 @@
-export type Category = {
-  id: string;
-  name: string;
-  image: string;
-};
+import type { Category } from '../types/category';
 
-// Temporary placeholder photos (picsum.photos) until real product shots are added.
+// TEMPORARY (A9 checkpoint): used only by the category screen until A10 moves it to Supabase.
+// ids match the seeded database ids on a fresh project. Removed in A10.
 const img = (seed: string) => `https://picsum.photos/seed/${seed}/300/300`;
 
 export const categories: Category[] = [

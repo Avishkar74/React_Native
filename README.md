@@ -66,3 +66,6 @@ Database scripts live in `database/`. Run them in your OWN Supabase dev project,
 
 ### Schema and relationship (A6)
 One category has many products. `products.category_id` references `category.id` with `ON DELETE RESTRICT`, so a category that still has products cannot be deleted. Price is `numeric` with a `>= 0` check. Quantity is text because it is a label like "Pack of 5". RLS is on for both tables and there are no write policies.
+
+### A9: live categories on Home
+Home fetches `category` rows from Supabase once per mount (`select('id, name, image')`), shows loading, error and empty states, and ignores the response if the screen unmounted (`active` flag). Database ids are converted to strings. The category screen still uses the local A5 product data on purpose (documented limitation); local product `categoryId` values "1"-"5" match the ids the seed creates when run on a fresh project. The client is in `utils/supabase.ts` and reads `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_KEY` (publishable key only). If they are missing, Home shows a readable message instead of crashing. Copy `.env.example` to `.env`; `.env` is git-ignored.
