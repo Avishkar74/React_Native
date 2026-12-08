@@ -1,5 +1,5 @@
 import { Alert, Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import type { Product } from '../data/products';
+import type { Product } from '../types/product';
 
 type Props = {
   product: Product;
