@@ -1,15 +1,18 @@
 import { useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import CategoryCard from '../components/CategoryCard';
-import { categories, type Category } from '../data/categories';
+import CategoryCard from '../../components/CategoryCard';
+import { categories, type Category } from '../../data/categories';
 
 export default function HomeScreen() {
   const [searchQuery, setSearchQuery] = useState('');
   const hasQuery = searchQuery.trim().length > 0;
 
+  const router = useRouter();
+
   const handleCategoryPress = (category: Category) => {
-    Alert.alert('Category selected', category.name);
+    router.push({ pathname: '/category/[id]', params: { id: category.id } });
   };
 
   return (
