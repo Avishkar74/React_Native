@@ -1,19 +1,26 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import ProductCard, { showCartComingSoon } from '../../components/ProductCard';
 import { categories } from '../../data/categories';
+import { products } from '../../data/products';
 
 export default function CategoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const category = categories.find((item) => item.id === id);
+  const categoryProducts = products.filter((product) => product.categoryId === id);
 
   return (
     <View style={styles.container}>
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
       {category ? (
-        <>
+        <ScrollView contentContainerStyle={styles.list}>
           <Text style={styles.title}>{category.name}</Text>
-          <Text style={styles.text}>Products coming next.</Text>
-        </>
+          {categoryProducts.map((product) => (
+            <View key={product.id} style={styles.item}>
+              <ProductCard product={product} onAdd={showCartComingSoon} />
+            </View>
+          ))}
+        </ScrollView>
       ) : (
         <Text style={styles.title}>Category not found</Text>
       )}
@@ -23,6 +30,7 @@ export default function CategoryScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 16, backgroundColor: '#f8fafc' },
-  title: { fontSize: 22, fontWeight: '700', color: '#0f172a' },
-  text: { marginTop: 6, color: '#475569', fontSize: 14 },
+  list: { paddingBottom: 24 },
+  title: { fontSize: 22, fontWeight: '700', color: '#0f172a', marginBottom: 12 },
+  item: { marginBottom: 12 },
 });
