@@ -56,9 +56,14 @@ The app only holds the project URL and the publishable key. Public read access c
 | Item | Status |
 |---|---|
 | `npm run typecheck` | passes (run in the sandbox) |
-| Run on device/emulator, screenshots, demo video | NOT done, do these yourself |
-| SQL in `database/` run on a real Supabase project | see docs/ files for status |
-| Postman and denied-write evidence (A8) | see docs/a8-api-security.md |
+| Supabase project created, schema + seed + grants + policies applied | DONE on Dec 8, 2026 (see docs/) |
+| Public read and denied-write checks over HTTP with the publishable key | DONE, results in docs/a8-api-security.md |
+| Postman screenshots | NOT taken (curl was used) |
+| `is_available` hide/restore test, remaining `queries.sql` exercises | NOT captured |
+| App run on device/emulator, UI screenshots, demo video | NOT done. Create `.env` from `.env.example` and run `npx expo start` yourself |
+
+### Supabase setup for your own copy
+Project URL: `https://wbjqdaxhqmwcjllvmjkp.supabase.co`. Publishable key: Supabase dashboard, Project Settings, API Keys (starts with `sb_publishable_`). Put both in `.env`.
 
 ## Explain-it notes for A6-A10
 - **Grant vs RLS policy:** a grant says which operations a role may attempt; an RLS policy says which rows that role may see or change. Both must allow it.
